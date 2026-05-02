@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="預約 Inner Child Yoga 課程：註冊會員後，選擇喜歡的課程與時段。" />
+  <meta name="theme-color" content="#0891B2" />
+  <title>預約課程 · Inner Child Yoga</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/favicon-192.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="nav" role="banner">
+    <div class="container nav__inner">
+      <a href="./index.html" class="nav__brand" aria-label="Inner Child Yoga 首頁">
+        <span class="nav__logo" aria-hidden="true">
+          <img src="./assets/logo.avif" alt="" width="40" height="40" decoding="async" />
+        </span>
+        <span>Inner Child Yoga</span>
+      </a>
+      <nav aria-label="主導覽">
+        <ul class="nav__links">
+          <li><a href="./index.html#courses">課程</a></li>
+          <li><a href="./index.html#about">關於我</a></li>
+          <li><a href="./index.html#join">加入我們</a></li>
+        </ul>
+      </nav>
+      <div class="nav__social" role="group" aria-label="社群連結">
+        <a href="https://line.me/R/ti/p/@innerchildyoga" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="加入 LINE 官方帳號">
+          <img src="./assets/line.avif" alt="" width="44" height="44" loading="lazy" decoding="async" />
+        </a>
+        <a href="https://www.instagram.com/innerchildyoga/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="追蹤 Instagram">
+          <img src="./assets/ig.avif" alt="" width="44" height="44" loading="lazy" decoding="async" />
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="booking-hero">
+      <div class="container">
+        <span class="eyebrow">預約系統</span>
+        <h1 id="page-title">預約你的下一堂練習</h1>
+        <p id="page-sub">第一次來嗎？請先註冊，幾秒鐘就能完成。註冊後立即選擇你喜歡的課程與時段。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;" aria-labelledby="page-title">
+      <div class="container booking-grid">
+        <!-- Left: form / picker -->
+        <div>
+          <!-- Step 1: Signup -->
+          <div class="card" id="signup-card">
+            <h2>建立會員</h2>
+            <p class="card__sub">填寫基本資料，我們會用 email 寄送預約確認與課前提醒。</p>
+
+            <form id="signup-form" novalidate>
+              <div class="field--row">
+                <div class="field">
+                  <label for="name">姓名 <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="name" name="name" required autocomplete="name" placeholder="例：王小瑜" />
+                  <p class="field__error" id="err-name">請輸入姓名。</p>
+                </div>
+                <div class="field">
+                  <label for="phone">手機 <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="numeric" placeholder="09xx-xxx-xxx" />
+                  <p class="field__error" id="err-phone">請輸入有效的手機號碼。</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+                <p class="field__error" id="err-email">請輸入有效的 email。</p>
+              </div>
+
+              <div class="field">
+                <label for="experience">瑜伽經驗</label>
+                <select class="select" id="experience" name="experience">
+                  <option value="beginner">初學者（從未練習過）</option>
+                  <option value="some">入門（曾上過幾堂）</option>
+                  <option value="regular">規律練習中</option>
+                  <option value="advanced">進階練習者</option>
+                </select>
+                <p class="field__hint">不論程度，都會為你安排合適的引導。</p>
+              </div>
+
+              <button class="btn btn--primary btn--block" type="submit">
+                建立會員並開始預約
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Booking picker (hidden until signup) -->
+          <div class="card hidden" id="booking-card" aria-hidden="true">
+            <div class="user-chip">
+              <div class="user-chip__avatar" id="user-avatar" aria-hidden="true">M</div>
+              <div class="user-chip__info">
+                <strong id="user-name">會員</strong>
+                <span id="user-email">—</span>
+              </div>
+              <button class="link-btn" id="logout-btn" type="button">登出</button>
+            </div>
+
+            <h2>選擇課程</h2>
+            <p class="card__sub">挑一堂最想嘗試的課程開始。</p>
+            <div class="course-picker" id="course-picker" role="radiogroup" aria-label="課程選擇"></div>
+
+            <h2 style="margin-top: 8px;">選擇時段</h2>
+            <p class="card__sub">未來兩週可預約的時段。</p>
+            <div class="time-grid" id="time-grid" role="radiogroup" aria-label="時段選擇"></div>
+
+            <div class="field" style="margin-top: 28px;">
+              <label for="note">想提前告訴我的事（選填）</label>
+              <textarea class="textarea input" id="note" name="note" rows="3" placeholder="例如：膝蓋曾受傷、孕期週數、想加強的部位…"></textarea>
+            </div>
+
+            <button class="btn btn--primary btn--block" id="confirm-btn" type="button" disabled>
+              送出預約
+            </button>
+          </div>
+
+          <!-- Step 3: Confirmation -->
+          <div class="card hidden" id="confirm-card" aria-hidden="true">
+            <div class="confirmation">
+              <div class="confirmation__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h2>預約成功！</h2>
+              <p>已寄送確認信至你的 email，期待在課堂上見到你。</p>
+              <div class="confirmation__details" id="confirm-details"></div>
+              <button class="btn btn--primary" id="book-again-btn" type="button">再預約一堂</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: summary -->
+        <aside class="summary" aria-label="預約摘要">
+          <h3>預約摘要</h3>
+          <div class="summary__row">
+            <span class="summary__label">會員</span>
+            <span class="summary__value summary__value--placeholder" id="sum-user">尚未註冊</span>
+          </div>
+          <div class="summary__row">
+            <span class="summary__label">課程</span>
+            <span class="summary__value summary__value--placeholder" id="sum-course">尚未選擇</span>
+          </div>
+          <div class="summary__row">
+            <span class="summary__label">時段</span>
+            <span class="summary__value summary__value--placeholder" id="sum-time">尚未選擇</span>
+          </div>
+          <p class="field__hint" style="margin-top: 16px;">
+            預約後可於課前 24 小時免費調整時段。如有任何問題，歡迎私訊我們。
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Inner Child Yoga · 用呼吸連結身心</p>
+      <ul class="footer__links">
+        <li><a href="./index.html#courses">課程</a></li>
+        <li><a href="./index.html#about">關於</a></li>
+        <li><a href="./booking.html">預約</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
